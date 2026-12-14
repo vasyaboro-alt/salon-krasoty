@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lístek — салон красоты в Праге</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#home">Lístek</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#services">Услуги</a>
+    <a href="#about">О салоне</a>
+    <a href="#contact">Контакты</a>
+    <a class="btn btn-small" href="#booking">Записаться</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="place">Прага, Староместская площадь рядом</p>
+      <h1>Красота, в которой вы узнаёте себя</h1>
+      <p class="lead">Уход за лицом, волосы, ногти и макияж в тихом салоне в центре Праги. Говорим по-русски, по-чешски и по-английски.</p>
+      <div class="actions">
+        <a class="btn" href="#booking">Записаться на визит</a>
+        <a class="btn btn-ghost" href="#services">Посмотреть услуги</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1551184451-76b762941ad6?auto=format&fit=crop&w=1000&q=80" alt="Портрет женщины с естественной кожей">
+      <p class="credit">Фото: Kamila Maciejewska, Unsplash</p>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>Услуги и цены</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="face" role="tab">Лицо</button>
+      <button class="tab" data-tab="hair" role="tab">Волосы</button>
+      <button class="tab" data-tab="nails" role="tab">Ногти</button>
+    </div>
+    <ul class="prices" id="prices"></ul>
+  </section>
+
+  <section class="section about" id="about">
+    <h2>О салоне</h2>
+    <p>Мы открылись в 2018 году в старом доме недалеко от Староместской площади. Работаем с косметикой, которую подбираем под вашу кожу, а не под модный тренд. На визит отводим столько времени, сколько нужно, без спешки.</p>
+    <div class="facts">
+      <div><strong>8 лет</strong><span>работаем в Праге</span></div>
+      <div><strong>6</strong><span>мастеров в команде</span></div>
+      <div><strong>3 языка</strong><span>русский, чешский, английский</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <h2>Запись на визит</h2>
+    <form id="form" class="form" novalidate>
+      <label>Имя<input name="name" type="text" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+420 …" required></label>
+      <label>Услуга
+        <select name="service">
+          <option>Уход за лицом</option>
+          <option>Стрижка и укладка</option>
+          <option>Маникюр</option>
+          <option>Макияж</option>
+        </select>
+      </label>
+      <label>Желаемая дата<input name="date" type="date" required></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-info">
+      <h2>Как нас найти</h2>
+      <p><strong>Адрес</strong><br>Pařížská 15, 110 00 Praha 1</p>
+      <p><strong>Часы работы</strong><br>Пн–Сб 9:00–20:00<br>Воскресенье выходной</p>
+      <p><strong>Телефон</strong><br><a href="tel:+420123456789">+420 123 456 789</a></p>
+      <a class="btn" href="https://www.openstreetmap.org/?mlat=50.0903&mlon=14.4195#map=17/50.0903/14.4195" target="_blank" rel="noopener">Открыть карту</a>
+    </div>
+    <div class="map">
+      <iframe title="Карта: салон Lístek на улице Pařížská, Прага" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=14.4150%2C50.0880%2C14.4240%2C50.0925&layer=mapnik&marker=50.0903%2C14.4195"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Lístek, Praha. Все права защищены.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
