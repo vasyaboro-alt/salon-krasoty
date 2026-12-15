@@ -4,10 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lístek — салон красоты в Праге</title>
+<meta name="description" content="Салон красоты Lístek в центре Праги: уход за лицом, волосы, ногти и макияж. Говорим по-русски, по-чешски и по-английски.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --bg: #e6f2dc;
+  --bg-soft: #f2f9ec;
+  --ink: #1f3a2b;
+  --muted: #4a6654;
+  --leaf: #2f6b4a;
+  --leaf-dark: #214f36;
+  --mint: #cfe7bf;
+  --line: #c3dbb3;
+  --wrap: 1680px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 19px/1.7 "Manrope", system-ui, sans-serif;
+}
+h1, h2, .logo { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.1; }
+h1 { font-size: clamp(2.8rem, 6vw, 5rem); margin: 0 0 22px; }
+h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 0 0 28px; }
+h3 { font: 700 1.25rem/1.3 "Manrope", sans-serif; margin: 0 0 10px; }
+a { color: var(--leaf); }
+
+/* шапка */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px max(5vw, calc((100% - var(--wrap)) / 2 + 5vw));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 2.2rem; color: var(--leaf-dark); text-decoration: none; }
+nav { display: flex; align-items: center; gap: 26px; }
+nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 18px; }
+nav a:not(.btn):hover { color: var(--leaf); }
+.burger { display: none; background: none; border: 0; padding: 12px; cursor: pointer; }
+.burger span { display: block; width: 28px; height: 3px; background: var(--ink); margin: 6px 0; border-radius: 2px; }
+
+/* кнопки */
+.btn {
+  display: inline-block;
+  padding: 17px 34px;
+  border: 2px solid var(--leaf);
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  font: 700 18px/1.2 "Manrope", sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.btn:hover { background: var(--leaf-dark); border-color: var(--leaf-dark); }
+.btn-ghost { background: transparent; color: var(--leaf-dark); }
+.btn-ghost:hover { background: var(--mint); color: var(--leaf-dark); border-color: var(--leaf); }
+.btn-small { padding: 12px 24px; font-size: 17px; }
+.btn:focus-visible, .tab:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2b84b; outline-offset: 3px;
+}
+
+/* первый экран */
+.hero {
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 5vw; align-items: center;
+  padding: 6vh 5vw 8vh; max-width: var(--wrap); margin: 0 auto;
+}
+.place { margin: 0 0 16px; color: var(--muted); font-weight: 500; font-size: 1.05rem; }
+.lead { max-width: 34em; color: var(--muted); font-size: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.hero-photo { max-width: 600px; justify-self: end; width: 100%; }
+.hero-photo img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+  border-radius: 999px 999px 28px 28px;
+  background: var(--mint);
+}
+.credit { margin: 10px 0 0; font-size: 15px; color: var(--muted); text-align: right; line-height: 1.4; }
+
+/* разделы */
+.section { max-width: var(--wrap); margin: 0 auto; padding: 70px 5vw; }
+.sub { margin: -12px 0 28px; color: var(--muted); max-width: 40em; }
+
+/* выгоды */
+.benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card { background: var(--bg-soft); border-radius: 24px; padding: 28px; }
+.card p { margin: 0; color: var(--muted); }
+
+/* услуги и цены */
+.tabs { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.tab {
+  padding: 13px 30px; min-height: 50px; border-radius: 999px; border: 2px solid var(--line);
+  background: transparent; color: var(--ink); font: 500 18px "Manrope", sans-serif; cursor: pointer;
+}
+.tab:hover { border-color: var(--leaf); }
+.tab.active { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.prices {
+  list-style: none; margin: 0; background: var(--bg-soft); border-radius: 28px;
+  padding: 12px 44px;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px;
+}
+.prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 1.15rem; }
+.prices li:nth-last-child(-n+2) { border-bottom: 0; }
+.prices .time { display: block; font-size: 16px; color: var(--muted); }
+.prices .cost { font-weight: 700; white-space: nowrap; font-size: 1.2rem; }
+
+/* кейсы и отзывы */
+.cases, .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cases { margin-bottom: 20px; }
+.case p { margin: 0 0 10px; }
+.case p:last-child { margin-bottom: 0; }
+.reviews .card { margin: 0; }
+.reviews blockquote { margin: 0 0 16px; }
+.reviews figcaption { font-weight: 700; }
+.reviews figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 16px; }
+
+/* обо мне */
+.about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.about-grid p { margin: 0 0 18px; max-width: 40em; font-size: 1.15rem; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.facts div { background: var(--bg-soft); border-radius: 24px; padding: 22px 24px; }
+.facts strong { display: block; font: 600 2.4rem/1.2 "Cormorant Garamond", serif; color: var(--leaf-dark); }
+.facts span { color: var(--muted); font-size: 17px; }
+.creds { list-style: none; margin: 0; padding: 28px 32px; background: var(--bg-soft); border-radius: 28px; }
+.creds li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.creds li:first-child { padding-top: 0; }
+.creds li:last-child { padding-bottom: 0; border-bottom: 0; }
+.creds strong { display: block; }
+.creds span { color: var(--muted); font-size: 17px; }
+
+/* частые вопросы */
+.faq { max-width: 900px; }
+.faq details { background: var(--bg-soft); border-radius: 20px; padding: 0 28px; margin-bottom: 12px; }
+.faq summary { padding: 20px 0; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.faq details p { margin: 0 0 20px; color: var(--muted); }
+
+/* призыв и контакты */
+.cta-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; background: var(--bg-soft); padding: 36px; border-radius: 28px; }
+.form label { display: grid; gap: 8px; font-weight: 500; font-size: 17px; }
+.form input, .form select {
+  padding: 16px 20px; min-height: 56px; border: 2px solid var(--line); border-radius: 16px;
+  background: #fff; font: 400 18px "Manrope", sans-serif; color: var(--ink);
+}
+.form input.invalid { border-color: #c0503a; }
+.form .btn { grid-column: 1 / -1; justify-self: start; }
+.msg { grid-column: 1 / -1; margin: 0; min-height: 1.5em; font-weight: 500; font-size: 18px; }
+.msg.ok { color: var(--leaf-dark); }
+.msg.err { color: #a63d2a; }
+.contact-info p { margin: 0 0 20px; font-size: 1.15rem; }
+.map { margin-top: 28px; border-radius: 28px; overflow: hidden; background: var(--mint); }
+.map iframe { display: block; width: 100%; height: 380px; border: 0; }
+
+footer { text-align: center; padding: 40px 5vw; color: var(--muted); font-size: 16px; }
+
+@media (min-width: 1500px) {
+  body { font-size: 21px; }
+  .section { padding-top: 90px; padding-bottom: 90px; }
+}
+
+/* планшет: меню в «бургер» */
+@media (max-width: 1100px) {
+  .burger { display: block; }
+  nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); padding: 10px 5vw 24px; display: none;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.open { display: flex; }
+  nav a:not(.btn) { padding: 14px 0; font-size: 20px; }
+  nav .btn { margin-top: 10px; }
+  .benefits { grid-template-columns: 1fr 1fr; }
+  .cases, .reviews { grid-template-columns: 1fr; }
+  .about-grid, .cta-grid { grid-template-columns: 1fr; }
+}
+
+/* телефон */
+@media (max-width: 800px) {
+  body { font-size: 18px; }
+  .hero { grid-template-columns: 1fr; padding-top: 3vh; }
+  .hero-photo { order: -1; max-width: 400px; margin: 0 auto; justify-self: center; }
+  .section { padding: 48px 5vw; }
+  .benefits { grid-template-columns: 1fr; }
+  .prices { grid-template-columns: 1fr; padding: 8px 22px; }
+  .prices li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .prices li:last-child { border-bottom: 0; }
+  .facts { grid-template-columns: 1fr; }
+  .creds { padding: 22px; }
+  .faq details { padding: 0 20px; }
+  .form { grid-template-columns: 1fr; padding: 24px; }
+  .form .btn { justify-self: stretch; }
+  .map iframe { height: 320px; }
+}
+@media (max-width: 480px) {
+  .actions .btn { flex: 1 1 100%; }
+  .tabs { gap: 10px; }
+  .tab { padding: 12px 22px; }
+}
+</style>
 </head>
 <body>
 
@@ -15,21 +214,25 @@
   <a class="logo" href="#home">Lístek</a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
   <nav id="nav">
+    <a href="#benefits">Выгоды</a>
     <a href="#services">Услуги</a>
-    <a href="#about">О салоне</a>
-    <a href="#contact">Контакты</a>
-    <a class="btn btn-small" href="#booking">Записаться</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#faq">Вопросы</a>
+    <a class="btn btn-small" href="#contact">Записаться</a>
   </nav>
 </header>
 
 <main>
+
+  <!-- 1. Первый экран: оффер и кнопка -->
   <section class="hero" id="home">
     <div class="hero-text">
       <p class="place">Прага, Староместская площадь рядом</p>
       <h1>Красота, в которой вы узнаёте себя</h1>
       <p class="lead">Уход за лицом, волосы, ногти и макияж в тихом салоне в центре Праги. Говорим по-русски, по-чешски и по-английски.</p>
       <div class="actions">
-        <a class="btn" href="#booking">Записаться на визит</a>
+        <a class="btn" href="#contact">Записаться на визит</a>
         <a class="btn btn-ghost" href="#services">Посмотреть услуги</a>
       </div>
     </div>
@@ -39,6 +242,30 @@
     </div>
   </section>
 
+  <!-- 2. Выгоды -->
+  <section class="section" id="benefits">
+    <h2>Почему к нам приходят снова</h2>
+    <div class="benefits">
+      <div class="card">
+        <h3>Говорим на вашем языке</h3>
+        <p>По-русски, по-чешски и по-английски. Не нужно подбирать слова, чтобы объяснить, что вы хотите.</p>
+      </div>
+      <div class="card">
+        <h3>Без спешки</h3>
+        <p>На визит отводим столько времени, сколько нужно. Вас не торопят и не передают из рук в руки.</p>
+      </div>
+      <div class="card">
+        <h3>Уход под вашу кожу</h3>
+        <p>Подбираем косметику под вашу кожу, а не под модный тренд. Сначала разговор, потом процедура.</p>
+      </div>
+      <div class="card">
+        <h3>Удобно добираться</h3>
+        <p>Центр Праги, рядом со Староместской площадью. Работаем шесть дней в неделю, с 9:00 до 20:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Услуги и цены -->
   <section class="section" id="services">
     <h2>Услуги и цены</h2>
     <div class="tabs" role="tablist">
@@ -49,52 +276,207 @@
     <ul class="prices" id="prices"></ul>
   </section>
 
-  <section class="section about" id="about">
-    <h2>О салоне</h2>
-    <p>Мы открылись в 2018 году в старом доме недалеко от Староместской площади. Работаем с косметикой, которую подбираем под вашу кожу, а не под модный тренд. На визит отводим столько времени, сколько нужно, без спешки.</p>
-    <div class="facts">
-      <div><strong>8 лет</strong><span>работаем в Праге</span></div>
-      <div><strong>6</strong><span>мастеров в команде</span></div>
-      <div><strong>3 языка</strong><span>русский, чешский, английский</span></div>
+  <!-- 4. Кейсы и отзывы -->
+  <section class="section" id="reviews">
+    <h2>Кейсы и отзывы</h2>
+    <div class="cases">
+      <div class="card case">
+        <h3>Уход за лицом</h3>
+        <p><strong>Было:</strong> сухая кожа, шелушение и ощущение стянутости после зимы.</p>
+        <p><strong>Стало:</strong> после курса из четырёх визитов кожа стала ровнее и мягче, стянутость ушла.</p>
+      </div>
+      <div class="card case">
+        <h3>Окрашивание</h3>
+        <p><strong>Было:</strong> тусклый цвет, отросшие корни, волосы после домашней краски.</p>
+        <p><strong>Стало:</strong> ровный тёплый тон, здоровый блеск, аккуратная форма.</p>
+      </div>
+      <div class="card case">
+        <h3>Маникюр с гель-лаком</h3>
+        <p><strong>Было:</strong> слоившиеся ногти, покрытие держалось не больше недели.</p>
+        <p><strong>Стало:</strong> крепкие ногти и покрытие, которое держится три недели.</p>
+      </div>
+    </div>
+    <div class="reviews">
+      <figure class="card">
+        <blockquote><p>Пришла на чистку лица и осталась на постоянный уход. Всё объяснили по-русски, ничего не навязывали.</p></blockquote>
+        <figcaption>Ольга<span>уход за лицом</span></figcaption>
+      </figure>
+      <figure class="card">
+        <blockquote><p>Давно искала мастера, который не торопится. Здесь на меня потратили столько времени, сколько было нужно.</p></blockquote>
+        <figcaption>Мартина<span>окрашивание и уход для волос</span></figcaption>
+      </figure>
+      <figure class="card">
+        <blockquote><p>Тихий салон, приятная атмосфера и аккуратная работа. Записалась на следующий месяц прямо на месте.</p></blockquote>
+        <figcaption>Катерина<span>маникюр</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="booking">
-    <h2>Запись на визит</h2>
-    <form id="form" class="form" novalidate>
-      <label>Имя<input name="name" type="text" autocomplete="name" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+420 …" required></label>
-      <label>Услуга
-        <select name="service">
-          <option>Уход за лицом</option>
-          <option>Стрижка и укладка</option>
-          <option>Маникюр</option>
-          <option>Макияж</option>
-        </select>
-      </label>
-      <label>Желаемая дата<input name="date" type="date" required></label>
-      <button class="btn" type="submit">Отправить заявку</button>
-      <p class="msg" id="msg" role="status" aria-live="polite"></p>
-    </form>
+  <!-- 5. Обо мне -->
+  <section class="section" id="about">
+    <h2>Обо мне</h2>
+    <div class="about-grid">
+      <div>
+        <p>Меня зовут Анна, мне 35 лет. В профессии я с 2012 года: начинала в салоне в Брно, потом пять лет работала в косметологической клинике в Праге. С 2018 года работаю в салоне Lístek.</p>
+        <p>Для меня главное в работе: сначала внимательно выслушать вас, а потом предложить уход, который подходит именно вам. Если процедура вам не нужна, я так и скажу.</p>
+        <div class="facts">
+          <div><strong>14 лет</strong><span>в профессии</span></div>
+          <div><strong>3000+</strong><span>клиентов за это время</span></div>
+          <div><strong>3 языка</strong><span>русский, чешский, английский</span></div>
+        </div>
+      </div>
+      <ul class="creds">
+        <li><strong>Диплом косметолога-эстетиста</strong><span>обучение в Праге, 2012 год</span></li>
+        <li><strong>Опыт работы в клинике</strong><span>пять лет в косметологической клинике, Прага</span></li>
+        <li><strong>Повышение квалификации</strong><span>курсы по уходу за кожей в Праге и Вене, дважды в год</span></li>
+        <li><strong>Работаю только с сертифицированной косметикой</strong><span>подбираю её по типу кожи, а не по моде</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="section contact" id="contact">
-    <div class="contact-info">
-      <h2>Как нас найти</h2>
-      <p><strong>Адрес</strong><br>Pařížská 15, 110 00 Praha 1</p>
-      <p><strong>Часы работы</strong><br>Пн–Сб 9:00–20:00<br>Воскресенье выходной</p>
-      <p><strong>Телефон</strong><br><a href="tel:+420123456789">+420 123 456 789</a></p>
-      <a class="btn" href="https://www.openstreetmap.org/?mlat=50.0903&mlon=14.4195#map=17/50.0903/14.4195" target="_blank" rel="noopener">Открыть карту</a>
-    </div>
-    <div class="map">
-      <iframe title="Карта: салон Lístek на улице Pařížská, Прага" loading="lazy"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=14.4150%2C50.0880%2C14.4240%2C50.0925&layer=mapnik&marker=50.0903%2C14.4195"></iframe>
+  <!-- 6. Частые вопросы -->
+  <section class="section" id="faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details>
+        <summary>Как записаться?</summary>
+        <p>Заполните форму внизу страницы или позвоните нам. Мы перезвоним в течение дня и подтвердим время.</p>
+      </details>
+      <details>
+        <summary>Сколько длится визит?</summary>
+        <p>От 20 минут до двух часов, в зависимости от услуги. Длительность указана рядом с каждой процедурой в разделе «Услуги и цены».</p>
+      </details>
+      <details>
+        <summary>Можно ли перенести или отменить запись?</summary>
+        <p>Да. Предупредите нас хотя бы за 24 часа, и мы подберём другое время без штрафа.</p>
+      </details>
+      <details>
+        <summary>Как можно оплатить?</summary>
+        <p>Картой или наличными в салоне, в кронах.</p>
+      </details>
+      <details>
+        <summary>Нужно ли готовиться к процедуре?</summary>
+        <p>Обычно нет. Если подготовка нужна, мы скажем об этом заранее, когда подтвердим запись.</p>
+      </details>
+      <details>
+        <summary>На каком языке вы общаетесь?</summary>
+        <p>По-русски, по-чешски и по-английски. Напишите в заявке, как вам удобнее.</p>
+      </details>
     </div>
   </section>
+
+  <!-- 7. Призыв и контакты -->
+  <section class="section" id="contact">
+    <h2>Запишитесь на визит</h2>
+    <p class="sub">Оставьте заявку, и мы позвоним вам в течение дня, чтобы подтвердить время.</p>
+    <div class="cta-grid">
+      <form id="form" class="form" novalidate>
+        <label>Имя<input name="name" type="text" autocomplete="name" required></label>
+        <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+420 …" required></label>
+        <label>Услуга
+          <select name="service">
+            <option>Уход за лицом</option>
+            <option>Стрижка и укладка</option>
+            <option>Маникюр</option>
+            <option>Макияж</option>
+          </select>
+        </label>
+        <label>Желаемая дата<input name="date" type="date" required></label>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-info">
+        <p><strong>Адрес</strong><br>Pařížská 15, 110 00 Praha 1</p>
+        <p><strong>Часы работы</strong><br>Пн–Сб 9:00–20:00<br>Воскресенье выходной</p>
+        <p><strong>Телефон</strong><br><a href="tel:+420123456789">+420 123 456 789</a></p>
+        <a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat=50.0903&mlon=14.4195#map=17/50.0903/14.4195" target="_blank" rel="noopener">Открыть карту</a>
+        <div class="map">
+          <iframe title="Карта: салон Lístek на улице Pařížská, Прага" loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=14.4150%2C50.0880%2C14.4240%2C50.0925&layer=mapnik&marker=50.0903%2C14.4195"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>© 2026 Lístek, Praha. Все права защищены.</footer>
 
-<script src="script.js"></script>
+<script>
+// цены по вкладкам
+const services = {
+  face: [
+    ["Чистка лица", "60 мин", "1 400 Kč"],
+    ["Увлажняющий уход", "75 мин", "1 800 Kč"],
+    ["Пилинг и маска", "50 мин", "1 600 Kč"],
+    ["Массаж лица", "30 мин", "900 Kč"]
+  ],
+  hair: [
+    ["Женская стрижка", "60 мин", "1 300 Kč"],
+    ["Окрашивание в один тон", "120 мин", "2 600 Kč"],
+    ["Укладка", "45 мин", "800 Kč"],
+    ["Уход для волос", "40 мин", "1 100 Kč"]
+  ],
+  nails: [
+    ["Маникюр классический", "50 мин", "700 Kč"],
+    ["Маникюр с гель-лаком", "90 мин", "1 100 Kč"],
+    ["Педикюр", "75 мин", "1 200 Kč"],
+    ["Снятие покрытия", "20 мин", "300 Kč"]
+  ]
+};
+
+const list = document.getElementById("prices");
+const tabs = document.querySelectorAll(".tab");
+
+function showTab(key) {
+  list.innerHTML = services[key]
+    .map(([name, time, cost]) =>
+      `<li><span>${name}<span class="time">${time}</span></span><span class="cost">${cost}</span></li>`)
+    .join("");
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === key));
+}
+tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+showTab("face");
+
+// меню на телефоне
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+nav.addEventListener("click", e => {
+  if (e.target.tagName === "A") {
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", false);
+  }
+});
+
+// форма записи
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+form.date.min = new Date().toISOString().split("T")[0];
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const phoneOk = /^[+\d][\d\s()-]{6,}$/.test(form.phone.value.trim());
+  const checks = [
+    [form.name, form.name.value.trim().length > 1],
+    [form.phone, phoneOk],
+    [form.date, !!form.date.value]
+  ];
+  checks.forEach(([el, ok]) => el.classList.toggle("invalid", !ok));
+
+  if (checks.some(([, ok]) => !ok)) {
+    msg.className = "msg err";
+    msg.textContent = "Проверьте выделенные поля: имя, телефон и дату.";
+    return;
+  }
+  msg.className = "msg ok";
+  msg.textContent = `Спасибо, ${form.name.value.trim()}! Мы позвоним вам в течение дня и подтвердим запись.`;
+  form.reset();
+  form.date.min = new Date().toISOString().split("T")[0];
+});
+</script>
 </body>
 </html>
